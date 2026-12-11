@@ -40,6 +40,7 @@ jobs:
     - name: Linting & Tests
       run: |
         export CI=1
+        poetry config installer.parallel false
         poetry install
         pre-commit run --all-files
         make test-pysus
