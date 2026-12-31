@@ -51,7 +51,7 @@ def get_geocodes(geoc):
         "http://cidades.ibge.gov.br/services/jSonpMuns.php?"
         "busca=330&featureClass=P&style=full&maxRows=5&name_startsWith={}"
     ).format(geoc)
-    resp = requests.get(url)
+    resp = requests.get(url, timeout=60)
     for d in resp.json()["municipios"]:
         if int(geoc) == int(d["c"]):
             return [d["n"].encode("latin-1").decode("utf-8"), d["s"]]

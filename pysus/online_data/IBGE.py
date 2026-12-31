@@ -146,7 +146,7 @@ def get_sidra_table(
         with get_legacy_session() as s, s.get(url) as response:
             df = pd.DataFrame(response.json())
     except HTTPError:
-        response = requests.get(url)
+        response = requests.get(url, timeout=60)
         print(f"Consulta falhou: {response.text}")
         return None
     return df
