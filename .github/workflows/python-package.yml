@@ -43,6 +43,7 @@ jobs:
     - name: Linting & Tests
       run: |
         export CI=1
+        export POETRY_INSTALLER_MAX_WORKERS=1
         poetry install
         pre-commit run --all-files
         make test-pysus
